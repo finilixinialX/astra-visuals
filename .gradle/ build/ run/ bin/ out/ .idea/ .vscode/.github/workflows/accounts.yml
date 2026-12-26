@@ -2,7 +2,7 @@ name: accounts
 
 on:
   issues:
-    types: [opened, edited, labeled]
+    types: [opened, edited]
 
 permissions:
   contents: write
@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   register:
-    if: contains(github.event.issue.labels.*.name, 'account')
+    if: startsWith(github.event.issue.title, '[account]')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -40,8 +40,8 @@ jobs:
             const n = context.issue.number;
             const res = '${{ steps.r.outputs.res }}';
             const text = res === 'added'
-              ? "Аккаунт создан. Ник и пароль — для входа в лаунчере."
-              : (res === 'taken' ? "Этот ник уже занят, попробуй другой." : "Неверные данные в issue.");
+              ? "Аккаунт создан."
+              : (res === 'taken' ? "Ник уже занят." : "Неверные данные в issue.");
             await github.rest.issues.createComment({
               owner: context.repo.owner, repo: context.repo.repo, issue_number: n, body: text
             });

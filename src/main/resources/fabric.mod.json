@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "astra",
+  "version": "${version}",
+  "name": "Astra Visuals",
+  "environment": "client",
+  "entrypoints": { "client": ["com.astra.Astra"] },
+  "mixins": [{ "config": "astra.mixins.json", "environment": "client" }],
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

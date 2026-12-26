@@ -207,7 +207,7 @@ $("create").onclick = async () => {
   const pass = $("pass").value;
 
   if(!/^[A-Za-z0-9_]{3,16}$/.test(nick)){ msg("ник: 3-16 символов, A-Z a-z 0-9 _", "bad"); return; }
-  if(pass.length < 4){ msg("пароль от 4 символов", "bad"); return; }
+  if(pass.length < 4){ msg("пароль от 8 символов", "bad"); return; }
 
   await loadAccounts();
   if(taken(nick)){ msg("ник уже занят, выбери другой", "bad"); return; }

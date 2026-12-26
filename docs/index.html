@@ -109,9 +109,6 @@ h1 em{font-style:normal; color:var(--ice)}
 .p-row i{width:6px; height:6px; border:1px solid #3a454e; display:inline-block}
 .p-row.on{color:#eaf3ec}
 .p-row.on i{background:var(--green); border-color:var(--green)}
-.p-srow{display:flex; justify-content:space-between; font-size:8.5px; color:var(--dim); margin-top:3px}
-.p-slider{height:2px; background:#2a333c; margin:2px 0 5px; position:relative}
-.p-slider i{position:absolute; left:0; top:0; height:100%; background:var(--ice)}
 .p-foot{padding:4px 7px; border-top:1px solid #262f37; font-size:8.5px; color:#66737d}
 
 .cap{font-family:var(--mono); font-size:11px; color:#5f6b74; margin:10px 0 0}
@@ -123,12 +120,6 @@ section{padding:46px 0}
 .sec-k{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
   color:#5e6b75; margin:0 0 10px}
 h2{font-size:22px; margin:0 0 18px; font-weight:700; letter-spacing:-.01em}
-
-.tbl{border-top:1px solid var(--line)}
-.trow{display:grid; grid-template-columns:110px 1fr; gap:16px; padding:9px 0;
-  border-bottom:1px solid var(--line); font-size:14px}
-.trow .k{font-family:var(--mono); font-size:12px; letter-spacing:.08em; color:var(--green)}
-.trow span:last-child{color:var(--dim)}
 
 .form{border:1px solid var(--line); border-radius:4px; padding:16px; background:#11161a}
 .frow{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px}
@@ -168,7 +159,6 @@ footer{border-top:1px solid var(--line); padding:22px 0; font-family:var(--mono)
   <div class="wrap hd">
     <a class="brand" href="#">✦ astra <b>visuals</b></a>
     <nav>
-      <a href="#modules">модули</a>
       <a href="#account">аккаунт</a>
       <a href="#install">установка</a>
       <a href="https://github.com/finilixiniaIX/astra-visuals" target="_blank" rel="noopener">github</a>
@@ -249,20 +239,8 @@ footer{border-top:1px solid var(--line); padding:22px 0; font-family:var(--mono)
   </div>
 </section>
 
-<section id="modules" class="sec wrap">
-  <p class="sec-k">01 / модули</p>
-  <h2>Что внутри</h2>
-  <div class="tbl">
-    <div class="trow"><span class="k">RENDER</span><span>XRay, ESP (WH), Tracers</span></div>
-    <div class="trow"><span class="k">HUD</span><span>Watermark, FPS Meter, ArrayList, TargetHUD</span></div>
-    <div class="trow"><span class="k">PERF</span><span>No Particles, Fast Clouds, No Bob, Fullbright</span></div>
-    <div class="trow"><span class="k">COMBAT</span><span>Aim Assist, Bow Aim, Criticals</span></div>
-    <div class="trow"><span class="k">PLAYER</span><span>Auto Gapple, Auto Potion</span></div>
-  </div>
-</section>
-
 <section id="account" class="sec wrap">
-  <p class="sec-k">02 / аккаунт</p>
+  <p class="sec-k">01 / аккаунт</p>
   <h2>Ник и пароль</h2>
   <p class="lead small">Ник занимается один раз. Пароль уходит в <code>accounts.json</code> только как SHA-256, сам вход происходит в окне лаунчера.</p>
 
@@ -283,7 +261,7 @@ footer{border-top:1px solid var(--line); padding:22px 0; font-family:var(--mono)
 </section>
 
 <section id="install" class="sec wrap">
-  <p class="sec-k">03 / установка</p>
+  <p class="sec-k">02 / установка</p>
   <h2>С нуля до игры</h2>
   <ol class="steps">
     <li>Скачай <b>astra_setup.exe</b> и <code>astra-visuals-1.0.0.jar</code> в одну папку.</li>

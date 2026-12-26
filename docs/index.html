@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Astra Visuals · Fabric 1.21.4</title>
-<meta name="description" content="Клиентский мод для Minecraft 1.21.4 Fabric: ESP, трассеры, XRay, HUD и оптимизация.">
+<meta name="description" content="Клиентский мод для Minecraft 1.21.4 Fabric.">
 <link rel="icon" href="astra.ico">
 <style>
 :root{
-  --bg:#0f1215; --panel:#12161a; --line:#242c33; --line2:#2f3942;
+  --bg:#0f1215; --line:#242c33; --line2:#2f3942;
   --txt:#dfe7ea; --dim:#7c8a94; --green:#c9ff4a; --ice:#79e6ff;
   --mono: ui-monospace,"Cascadia Mono","JetBrains Mono",Consolas,monospace;
   --sans: system-ui,"Segoe UI",Roboto,Arial,sans-serif;
@@ -27,11 +27,9 @@ body{
 }
 a{color:var(--ice); text-decoration:none}
 a:hover{text-decoration:underline}
-.wrap{max-width:1060px; margin:0 auto; padding:0 22px}
+.wrap{max-width:720px; margin:0 auto; padding:0 22px}
 code{font-family:var(--mono); font-size:12px; color:var(--ice);
   background:rgba(121,230,255,.07); padding:1px 4px; border-radius:3px}
-kbd{font-family:var(--mono); font-size:11px; color:var(--txt); background:#181e23;
-  border:1px solid var(--line2); border-bottom-color:#0d1114; border-radius:3px; padding:1px 5px}
 
 header{position:sticky; top:0; z-index:20; border-bottom:1px solid var(--line);
   background:rgba(15,18,21,.86); backdrop-filter:blur(6px)}
@@ -39,83 +37,28 @@ header{position:sticky; top:0; z-index:20; border-bottom:1px solid var(--line);
 .brand{font-family:var(--mono); font-size:14px; letter-spacing:.04em; color:var(--txt)}
 .brand b{color:var(--green)}
 
-.hero{padding:52px 0 30px}
-.hero-grid{display:grid; grid-template-columns:1.02fr .98fr; gap:44px; align-items:center}
+.hero{padding:64px 0 42px}
 .kicker{font-family:var(--mono); font-size:11px; letter-spacing:.14em;
-  text-transform:uppercase; color:var(--green); margin:0 0 14px}
-h1{font-size:40px; line-height:1.08; letter-spacing:-.02em; margin:0 0 16px; font-weight:700}
+  text-transform:uppercase; color:var(--green); margin:0 0 16px}
+h1{font-size:42px; line-height:1.08; letter-spacing:-.02em; margin:0 0 18px; font-weight:700}
 h1 em{font-style:normal; color:var(--ice)}
-.lead{color:var(--dim); margin:0 0 24px; max-width:52ch}
-.lead.small{font-size:14px; max-width:58ch}
+.lead{color:var(--dim); margin:0 0 28px; max-width:52ch}
 
-.cta{display:flex; align-items:center; gap:18px; flex-wrap:wrap}
 .btn{display:inline-flex; align-items:center; gap:8px; font-family:var(--mono);
-  font-size:13px; letter-spacing:.02em; border-radius:4px; cursor:pointer; text-decoration:none}
-.btn:hover{text-decoration:none}
-.btn-main{background:var(--green); color:#0d1113; border:1px solid var(--green);
-  padding:14px 20px; font-weight:700}
+  font-size:13px; letter-spacing:.02em; border-radius:4px; cursor:pointer; text-decoration:none;
+  border:0}
+.btn-main{background:var(--green); color:#0d1113; padding:14px 22px; font-weight:700}
 .btn-main:hover{filter:brightness(1.08)}
 .btn-ghost{background:#141a1f; color:var(--txt); border:1px solid var(--line2); padding:10px 14px}
 .btn-ghost:hover{border-color:var(--green); color:var(--green)}
 .note{font-family:var(--mono); font-size:11.5px; color:#5f6b74; margin:14px 0 0}
 .note.good{color:var(--green)}
 
-.shot{border:1px solid var(--line); border-radius:6px; overflow:hidden; background:#0d1114;
-  box-shadow:0 18px 50px -30px #000}
-.shot-bar{display:flex; align-items:center; gap:8px; padding:8px 10px; background:#12171b;
-  border-bottom:1px solid var(--line); font-family:var(--mono); font-size:11px}
-.dot{width:6px; height:6px; border-radius:50%; background:var(--green);
-  box-shadow:0 0 8px rgba(201,255,74,.7)}
-.grow{flex:1}
-.ok{color:var(--green)}
-.screen{position:relative; aspect-ratio:16/9; overflow:hidden; font-family:var(--mono);
-  font-size:10.5px; line-height:1.2; color:#d5e7d7;
-  background:linear-gradient(180deg,#17231e 0,#131b18 52%,#0d1214 52%,#0a0d0f 100%)}
-.screen::before{content:""; position:absolute; inset:0; pointer-events:none;
-  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
-  linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px); background-size:22px 22px}
-
-.wm{position:absolute; left:10px; top:9px; padding:2px 6px; font-size:9.5px;
-  color:var(--green); background:rgba(10,13,15,.6); border:1px solid rgba(201,255,74,.35)}
-.array{position:absolute; right:0; top:26px; display:flex; flex-direction:column; align-items:flex-end}
-.array div{background:rgba(10,13,15,.55); border-right:2px solid var(--green);
-  padding:2px 6px 2px 10px; margin-bottom:1px; font-size:9.5px}
-.array div:nth-child(2n){border-right-color:var(--ice)}
-.cross{position:absolute; left:50%; top:50%; width:12px; height:12px; transform:translate(-50%,-50%)}
-.cross::before,.cross::after{content:""; position:absolute; background:rgba(230,240,235,.75)}
-.cross::before{left:5px; top:0; width:1px; height:12px}
-.cross::after{left:0; top:5px; width:12px; height:1px}
-.esp{position:absolute; left:44%; top:33%; width:44px; height:66px;
-  border:1px solid rgba(201,255,74,.85); background:rgba(201,255,74,.04)}
-.esp-tag{position:absolute; left:0; top:-14px; white-space:nowrap; font-size:8.5px;
-  color:#dfffc0; background:rgba(10,13,15,.6); padding:1px 3px}
-.esp-hp{position:absolute; left:1px; right:1px; bottom:1px; height:2px; background:rgba(0,0,0,.5)}
-.esp-hp i{display:block; height:100%; background:var(--green)}
-
-.panel{position:absolute; left:10px; bottom:10px; width:270px; border-radius:3px;
-  background:rgba(13,16,19,.93); border:1px solid #2a333c; overflow:hidden}
-.p-head{display:flex; justify-content:space-between; align-items:center; padding:4px 7px;
-  background:#161b20; border-bottom:1px solid #262f37; font-size:9px; letter-spacing:.08em; color:var(--green)}
-.p-key{color:var(--dim); border:1px solid #2c353d; border-radius:2px; padding:0 3px}
-.p-cols{display:grid; grid-template-columns:1fr 1fr}
-.p-col{border-right:1px solid #222a31; padding:5px 6px 6px}
-.p-col:last-child{border-right:0}
-.p-cat{color:#8ea0ad; font-size:8.5px; letter-spacing:.1em; margin-bottom:4px}
-.p-row{display:flex; align-items:center; gap:5px; font-size:9.5px; color:#93a2ab; padding:1px 0}
-.p-row i{width:6px; height:6px; border:1px solid #3a454e; display:inline-block}
-.p-row.on{color:#eaf3ec}
-.p-row.on i{background:var(--green); border-color:var(--green)}
-.p-foot{padding:4px 7px; border-top:1px solid #262f37; font-size:8.5px; color:#66737d}
-
-.cap{font-family:var(--mono); font-size:11px; color:#5f6b74; margin:10px 0 0}
-.keys{display:flex; gap:16px; flex-wrap:wrap; align-items:center; margin-top:8px;
-  font-family:var(--mono); font-size:11px; color:#66737d}
-
-section{padding:46px 0}
+section{padding:42px 0}
 .sec{border-top:1px solid var(--line)}
 .sec-k{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
   color:#5e6b75; margin:0 0 10px}
-h2{font-size:22px; margin:0 0 18px; font-weight:700; letter-spacing:-.01em}
+h2{font-size:22px; margin:0 0 16px; font-weight:700; letter-spacing:-.01em}
 
 .form{border:1px solid var(--line); border-radius:4px; padding:16px; background:#11161a}
 .frow{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px}
@@ -137,14 +80,9 @@ footer{border-top:1px solid var(--line); padding:22px 0; font-family:var(--mono)
   font-size:11.5px; color:#5f6b74}
 .foot{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
 
-@media (max-width:900px){
-  .hero-grid{grid-template-columns:1fr; gap:30px}
+@media (max-width:640px){
   h1{font-size:32px}
   .frow{grid-template-columns:1fr}
-}
-@media (max-width:640px){
-  .panel{width:220px}
-  .array{display:none}
 }
 </style>
 </head>
@@ -158,77 +96,16 @@ footer{border-top:1px solid var(--line); padding:22px 0; font-family:var(--mono)
 
 <main>
 <section class="hero wrap">
-  <div class="hero-grid">
-    <div>
-      <p class="kicker">fabric 1.21.4 · client-side</p>
-      <h1>Визуалы<br>для <em>Minecraft 1.21.4</em></h1>
-      <p class="lead">Клиентский мод для Fabric. ESP, трассеры, XRay, HUD и оптимизация. Настройки открываются по RSHIFT.</p>
-      <div class="cta">
-        <button class="btn btn-main" id="dl" type="button">Скачать</button>
-      </div>
-      <p class="note" id="dl-note">astra_setup.exe + astra-visuals-1.0.0.jar</p>
-    </div>
-
-    <div>
-      <div class="shot">
-        <div class="shot-bar">
-          <span class="dot"></span>
-          <span>astra visuals 1.21.4 / fabric</span>
-          <span class="grow"></span>
-          <span class="ok">312 fps</span>
-        </div>
-        <div class="screen">
-          <div class="wm">ASTRA 1.21.4</div>
-
-          <div class="array">
-            <div>XRay</div>
-            <div>ESP (WH)</div>
-            <div>Tracers</div>
-            <div>Fullbright</div>
-          </div>
-
-          <div class="cross"></div>
-
-          <div class="esp">
-            <span class="esp-tag">zombie 12m 19hp</span>
-            <div class="esp-hp"><i style="width:64%"></i></div>
-          </div>
-
-          <div class="panel">
-            <div class="p-head"><span>astra visual</span><span class="p-key">RSHIFT</span></div>
-            <div class="p-cols">
-              <div class="p-col">
-                <div class="p-cat">RENDER</div>
-                <div class="p-row on"><i></i>XRay</div>
-                <div class="p-row on"><i></i>ESP (WH)</div>
-                <div class="p-row"><i></i>Tracers</div>
-                <div class="p-row"><i></i>Fullbright</div>
-              </div>
-              <div class="p-col">
-                <div class="p-cat">PERF</div>
-                <div class="p-row on"><i></i>FPS Meter</div>
-                <div class="p-row on"><i></i>ArrayList</div>
-                <div class="p-row"><i></i>No Particles</div>
-                <div class="p-row"><i></i>No Bob</div>
-              </div>
-            </div>
-            <div class="p-foot">настройки сохраняются в config/astra-visual</div>
-          </div>
-        </div>
-      </div>
-      <p class="cap">HUD и панель настроек в игре</p>
-      <div class="keys">
-        <span><kbd>RSHIFT</kbd> настройки</span>
-        <span><kbd>ESC</kbd> закрыть</span>
-      </div>
-    </div>
-  </div>
+  <p class="kicker">fabric 1.21.4 · client-side</p>
+  <h1>Визуалы<br>для <em>Minecraft 1.21.4</em></h1>
+  <p class="lead">Клиентский мод для Fabric. Настройки открываются по RSHIFT и сохраняются в config/astra-visual.</p>
+  <button class="btn btn-main" id="dl" type="button">Скачать</button>
+  <p class="note" id="dl-note"></p>
 </section>
 
 <section id="account" class="sec wrap">
   <p class="sec-k">01 / аккаунт</p>
   <h2>Ник и пароль</h2>
-  <p class="lead small">Ник занимается один раз. Пароль уходит в <code>accounts.json</code> только как SHA-256, сам вход происходит в окне лаунчера.</p>
 
   <div class="form">
     <div class="frow">
@@ -252,7 +129,7 @@ footer{border-top:1px solid var(--line); padding:22px 0; font-family:var(--mono)
   <ol class="steps">
     <li>Нажми «Скачать» — в загрузки придут <b>astra_setup.exe</b> и <code>astra-visuals-1.0.0.jar</code>.</li>
     <li>Запусти setup. Он поставит Minecraft 1.21.4, Fabric Loader, Fabric API, скопирует мод и сделает ярлык на рабочем столе.</li>
-    <li>Запусти игру с ярлыка, войди ником и паролем и жми <kbd>RSHIFT</kbd>.</li>
+    <li>Запусти игру с ярлыка, войди ником и паролем и жми <b>RSHIFT</b>.</li>
   </ol>
 </section>
 </main>
@@ -275,10 +152,8 @@ const CFG = {
 const $ = id => document.getElementById(id);
 let ACC = [];
 
-/* один клик -> два файла */
 function downloadBoth(){
-  const files = [CFG.setup, CFG.mod];
-  files.forEach((f, i) => {
+  [CFG.setup, CFG.mod].forEach((f, i) => {
     setTimeout(() => {
       const a = document.createElement("a");
       a.href = f;
@@ -289,12 +164,13 @@ function downloadBoth(){
     }, i * 400);
   });
   const n = $("dl-note");
-  n.textContent = "скачиваются два файла: astra_setup.exe и astra-visuals-1.0.0.jar";
-  n.className = "note good";
+  if(n){
+    n.textContent = "скачиваются два файла";
+    n.className = "note good";
+  }
 }
 $("dl").onclick = downloadBoth;
 
-/* аккаунт */
 async function sha256hex(s){
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,"0")).join("");

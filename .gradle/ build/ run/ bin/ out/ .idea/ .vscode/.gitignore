@@ -1,0 +1,12 @@
+.gradle/
+build/
+run/
+bin/
+out/
+.idea/
+.vscode/
+*.iml
+*.log
+astra_launcher.exe
+astra_setup.exe
+astra.ico

@@ -1,0 +1,61 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mod:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      - run: gradle build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mod
+          path: build/libs/*.jar
+
+  launcher:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: mingw-w64-ucrt-x86_64-gcc
+      - name: Build launcher
+        shell: msys2 {0}
+        run: |
+          g++ -std=c++17 -static -static-libgcc -static-libstdc++ astra_launcher.cpp \
+              -o astra_launcher.exe -lurlmon -lole32 -luuid -lshell32
+          cp astra_launcher.exe astra_setup.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: launcher
+          path: |
+            astra_launcher.exe
+            astra_setup.exe
+
+  publish:
+    needs: [mod, launcher]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/mod/*.jar
+            dist/launcher/astra_setup.exe
+            dist/launcher/astra_launcher.exe

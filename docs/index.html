@@ -113,7 +113,7 @@ footer{border-top:1px solid var(--line); padding:22px 0; font-family:var(--mono)
         <input id="nick" maxlength="16" placeholder="Steve" autocomplete="off">
       </label>
       <label>пароль
-        <input id="pass" maxlength="32" type="password" placeholder="от 4 символов" autocomplete="off">
+        <input id="pass" maxlength="32" type="password" placeholder="от 8 символов" autocomplete="off">
       </label>
     </div>
     <div class="acts">
@@ -125,11 +125,11 @@ footer{border-top:1px solid var(--line); padding:22px 0; font-family:var(--mono)
 
 <section id="install" class="sec wrap">
   <p class="sec-k">02 / установка</p>
-  <h2>С нуля до игры</h2>
+  <h2>Как начать играть?</h2>
   <ol class="steps">
     <li>Нажми «Скачать» — в загрузки придут <b>astra_setup.exe</b> и <code>astra-visuals-1.0.0.jar</code>.</li>
     <li>Запусти setup. Он поставит Minecraft 1.21.4, Fabric Loader, Fabric API, скопирует мод и сделает ярлык на рабочем столе.</li>
-    <li>Запусти игру с ярлыка, войди ником и паролем и жми <b>RSHIFT</b>.</li>
+    <li>Запусти игру с ярлыка, войди ником и паролем и жми <b>RSHIFT</b>.</li> а после для доп функций <b>RSHIFT+Tab</b>.</li>
   </ol>
 </section>
 </main>
@@ -166,7 +166,7 @@ function downloadBoth(){
     }, i * 400);
   });
   const n = $("dl-note");
-  if(n){ n.textContent = "скачиваются два файла"; n.className = "note good"; }
+  if(n){ n.textContent = "скачивается"; n.className = "note good"; }
 }
 $("dl").onclick = downloadBoth;
 
@@ -202,7 +202,7 @@ $("create").onclick = async () => {
   if(taken(nick)){ msg("ник уже занят", "bad"); return; }
 
   const hash = await sha256hex(pass);
-  const u = "https://github.com" + CFG.repo + "/issues/new?" + new URLSearchParams({
+  const u = "https://github.com/" + CFG.repo + "/issues/new?" + new URLSearchParams({
     title: "[account] " + nick,
     body: "**nick:** " + nick + "\n**hash:** " + hash
   });

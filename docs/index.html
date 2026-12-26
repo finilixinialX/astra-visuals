@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Astra Visuals · Fabric 1.21.4</title>
-<meta name="description" content="Клиентский мод для Minecraft 1.21.4 Fabric: ESP, трассеры, XRay, HUD, меню модулей и оптимизация.">
+<meta name="description" content="Клиентский мод для Minecraft 1.21.4 Fabric: ESP, трассеры, XRay, HUD и оптимизация.">
 <link rel="icon" href="astra.ico">
 <style>
 :root{
@@ -96,23 +96,23 @@ h1 em{font-style:normal; color:var(--ice)}
 .esp-hp{position:absolute; left:1px; right:1px; bottom:1px; height:2px; background:rgba(0,0,0,.5)}
 .esp-hp i{display:block; height:100%; background:var(--green)}
 
-.menu{position:absolute; left:10px; bottom:10px; width:270px; border-radius:3px;
+.panel{position:absolute; left:10px; bottom:10px; width:270px; border-radius:3px;
   background:rgba(13,16,19,.93); border:1px solid #2a333c; overflow:hidden}
-.m-head{display:flex; justify-content:space-between; align-items:center; padding:4px 7px;
+.p-head{display:flex; justify-content:space-between; align-items:center; padding:4px 7px;
   background:#161b20; border-bottom:1px solid #262f37; font-size:9px; letter-spacing:.08em; color:var(--green)}
-.m-key{color:var(--dim); border:1px solid #2c353d; border-radius:2px; padding:0 3px}
-.m-cols{display:grid; grid-template-columns:1fr 1fr}
-.m-col{border-right:1px solid #222a31; padding:5px 6px 6px}
-.m-col:last-child{border-right:0}
-.m-cat{color:#8ea0ad; font-size:8.5px; letter-spacing:.1em; margin-bottom:4px}
-.m-row{display:flex; align-items:center; gap:5px; font-size:9.5px; color:#93a2ab; padding:1px 0}
-.m-row i{width:6px; height:6px; border:1px solid #3a454e; display:inline-block}
-.m-row.on{color:#eaf3ec}
-.m-row.on i{background:var(--green); border-color:var(--green)}
-.m-srow{display:flex; justify-content:space-between; font-size:8.5px; color:var(--dim); margin-top:3px}
-.m-slider{height:2px; background:#2a333c; margin:2px 0 5px; position:relative}
-.m-slider i{position:absolute; left:0; top:0; height:100%; background:var(--ice)}
-.m-foot{padding:4px 7px; border-top:1px solid #262f37; font-size:8.5px; color:#66737d}
+.p-key{color:var(--dim); border:1px solid #2c353d; border-radius:2px; padding:0 3px}
+.p-cols{display:grid; grid-template-columns:1fr 1fr}
+.p-col{border-right:1px solid #222a31; padding:5px 6px 6px}
+.p-col:last-child{border-right:0}
+.p-cat{color:#8ea0ad; font-size:8.5px; letter-spacing:.1em; margin-bottom:4px}
+.p-row{display:flex; align-items:center; gap:5px; font-size:9.5px; color:#93a2ab; padding:1px 0}
+.p-row i{width:6px; height:6px; border:1px solid #3a454e; display:inline-block}
+.p-row.on{color:#eaf3ec}
+.p-row.on i{background:var(--green); border-color:var(--green)}
+.p-srow{display:flex; justify-content:space-between; font-size:8.5px; color:var(--dim); margin-top:3px}
+.p-slider{height:2px; background:#2a333c; margin:2px 0 5px; position:relative}
+.p-slider i{position:absolute; left:0; top:0; height:100%; background:var(--ice)}
+.p-foot{padding:4px 7px; border-top:1px solid #262f37; font-size:8.5px; color:#66737d}
 
 .cap{font-family:var(--mono); font-size:11px; color:#5f6b74; margin:10px 0 0}
 .keys{display:flex; gap:16px; flex-wrap:wrap; align-items:center; margin-top:8px;
@@ -156,7 +156,7 @@ footer{border-top:1px solid var(--line); padding:22px 0; font-family:var(--mono)
   .frow{grid-template-columns:1fr}
 }
 @media (max-width:640px){
-  .menu{width:220px}
+  .panel{width:220px}
   .array{display:none}
   .hd nav a:not(:last-child){display:none}
 }
@@ -181,8 +181,8 @@ footer{border-top:1px solid var(--line); padding:22px 0; font-family:var(--mono)
   <div class="hero-grid">
     <div>
       <p class="kicker">fabric 1.21.4 · client-side</p>
-      <h1>Визуалы и меню<br>для <em>Minecraft 1.21.4</em></h1>
-      <p class="lead">Клиентский мод для Fabric. Рисует ESP, трассеры и HUD, добавляет XRay, аим на лук, криты и автозелья. Два меню и два конфига.</p>
+      <h1>Визуалы<br>для <em>Minecraft 1.21.4</em></h1>
+      <p class="lead">Клиентский мод для Fabric. ESP, трассеры, XRay, HUD и оптимизация. Настройки открываются по RSHIFT.</p>
       <div class="cta">
         <a class="btn btn-main" id="dl-setup" href="#">Скачать astra_setup.exe</a>
         <a class="btn btn-line" id="dl-mod" href="#">astra-visuals-1.0.0.jar</a>
@@ -207,8 +207,7 @@ footer{border-top:1px solid var(--line); padding:22px 0; font-family:var(--mono)
             <div>ESP (WH)</div>
             <div>Tracers</div>
             <div>Aim Assist</div>
-            <div>Bow Aim</div>
-            <div>Criticals</div>
+            <div>Fullbright</div>
           </div>
 
           <div class="cross"></div>
@@ -218,33 +217,32 @@ footer{border-top:1px solid var(--line); padding:22px 0; font-family:var(--mono)
             <div class="esp-hp"><i style="width:64%"></i></div>
           </div>
 
-          <div class="menu">
-            <div class="m-head"><span>astra menu</span><span class="m-key">RSHIFT</span></div>
-            <div class="m-cols">
-              <div class="m-col">
-                <div class="m-cat">RENDER</div>
-                <div class="m-row on"><i></i>XRay</div>
-                <div class="m-row on"><i></i>ESP (WH)</div>
-                <div class="m-row"><i></i>Tracers</div>
-                <div class="m-row"><i></i>Fullbright</div>
+          <div class="panel">
+            <div class="p-head"><span>astra visual</span><span class="p-key">RSHIFT</span></div>
+            <div class="p-cols">
+              <div class="p-col">
+                <div class="p-cat">RENDER</div>
+                <div class="p-row on"><i></i>XRay</div>
+                <div class="p-row on"><i></i>ESP (WH)</div>
+                <div class="p-row"><i></i>Tracers</div>
+                <div class="p-row"><i></i>Fullbright</div>
               </div>
-              <div class="m-col">
-                <div class="m-cat">COMBAT</div>
-                <div class="m-row on"><i></i>Aim Assist</div>
-                <div class="m-srow"><span>speed</span><b>0.35</b></div>
-                <div class="m-slider"><i style="width:34%"></i></div>
-                <div class="m-row on"><i></i>Bow Aim</div>
-                <div class="m-row"><i></i>Criticals</div>
+              <div class="p-col">
+                <div class="p-cat">PERF</div>
+                <div class="p-row on"><i></i>FPS Meter</div>
+                <div class="p-row on"><i></i>ArrayList</div>
+                <div class="p-row"><i></i>No Particles</div>
+                <div class="p-row"><i></i>No Bob</div>
               </div>
             </div>
-            <div class="m-foot">TAB+RSHIFT · второе меню</div>
+            <div class="p-foot">настройки сохраняются в config/astra-visual</div>
           </div>
         </div>
       </div>
-      <p class="cap">HUD и меню модулей в игре</p>
+      <p class="cap">HUD и панель настроек в игре</p>
       <div class="keys">
-        <span><kbd>RSHIFT</kbd> меню визуала</span>
-        <span><kbd>TAB</kbd>+<kbd>RSHIFT</kbd> второе меню</span>
+        <span><kbd>RSHIFT</kbd> настройки</span>
+        <span><kbd>ESC</kbd> закрыть</span>
         <span><kbd>F10</kbd> сброс</span>
       </div>
     </div>
@@ -256,10 +254,10 @@ footer{border-top:1px solid var(--line); padding:22px 0; font-family:var(--mono)
   <h2>Что внутри</h2>
   <div class="tbl">
     <div class="trow"><span class="k">RENDER</span><span>XRay, ESP (WH), Tracers</span></div>
+    <div class="trow"><span class="k">HUD</span><span>Watermark, FPS Meter, ArrayList, TargetHUD</span></div>
+    <div class="trow"><span class="k">PERF</span><span>No Particles, Fast Clouds, No Bob, Fullbright</span></div>
     <div class="trow"><span class="k">COMBAT</span><span>Aim Assist, Bow Aim, Criticals</span></div>
     <div class="trow"><span class="k">PLAYER</span><span>Auto Gapple, Auto Potion</span></div>
-    <div class="trow"><span class="k">HUD</span><span>Watermark, FPS, ArrayList, TargetHUD</span></div>
-    <div class="trow"><span class="k">PERF</span><span>No Particles, Fast Clouds, No Bob, Fullbright</span></div>
   </div>
 </section>
 

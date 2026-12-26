@@ -3,130 +3,162 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Astra Visuals вЂ” Minecraft 1.21.4 Fabric</title>
-<meta name="description" content="Р’РёР·СѓР°Р»С‹, С‡РёС‚-РјРµРЅСЋ, XRay, ESP, Aim Assist Рё РѕРїС‚РёРјРёР·Р°С†РёСЏ РґР»СЏ Minecraft 1.21.4 Fabric.">
+<title>Astra Visuals — Minecraft 1.21.4 Fabric</title>
+<meta name="description" content="Визуалы, чит-меню, XRay, ESP, Aim Assist и оптимизация для Minecraft 1.21.4 Fabric.">
 <link rel="icon" href="astra.ico">
 <style>
 :root{--bg:#0B0D12;--pn:#12141A;--pn2:#1B1F2A;--ln:#2E3444;--tx:#E6E9F2;--dm:#8A90A6;--ac:#7C5CFF;--cy:#22D3EE}
-*{box-sizing:border-box}html,body{margin:0}
-body{background:radial-gradient(1200px 600px at 70% -10%,#1a1b36 0%,var(--bg) 60%);color:var(--tx);
-font:16px/1.55 "Segoe UI",system-ui,sans-serif}
-a{color:var(--cy);text-decoration:none}a:hover{text-decoration:underline}
-.w{max-width:1040px;margin:0 auto;padding:0 20px}.hid{display:none}
-.nav{position:sticky;top:0;z-index:9;background:rgba(11,13,18,.75);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(1200px 600px at 70% -10%,#1a1b36 0%,var(--bg) 60%);
+color:var(--tx);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+a{color:var(--cy);text-decoration:none}
+a:hover{text-decoration:underline}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+.hid{display:none}
+.nav{position:sticky;top:0;z-index:9;background:rgba(11,13,18,.75);backdrop-filter:blur(8px);
+border-bottom:1px solid var(--ln)}
 .nav .w{display:flex;justify-content:space-between;align-items:center;height:58px}
-.logo{color:var(--tx);font-size:17px}.logo b{color:var(--ac)}
-.nav nav{display:flex;gap:16px;align-items:center}.nav nav a{color:var(--dm);font-size:14px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:8px;border:1px solid var(--ln);
-color:var(--tx);background:var(--pn2);cursor:pointer;font-size:15px}
+.logo{color:var(--tx);font-size:17px}
+.logo b{color:var(--ac)}
+.nav nav{display:flex;gap:16px;align-items:center}
+.nav nav a{color:var(--dm);font-size:14px}
+.nav nav a:hover{color:var(--tx);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:8px;
+border:1px solid var(--ln);color:var(--tx);background:var(--pn2);cursor:pointer;font-size:15px}
 .btn:hover{text-decoration:none;transform:translateY(-1px)}
 .btn.p{background:linear-gradient(135deg,var(--ac),#5b3fe0);border-color:transparent;font-weight:600}
-.btn.g{background:transparent}.btn.s{padding:6px 12px;font-size:13px}.btn.b{padding:14px 22px;font-size:16px}
-.hero{padding:56px 0 20px}.hero h1{font-size:42px;line-height:1.1;margin:0 0 14px}
-.hero h1 span{background:linear-gradient(90deg,var(--ac),var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn.g{background:transparent}
+.btn.s{padding:6px 12px;font-size:13px}
+.btn.b{padding:14px 22px;font-size:16px}
+.hero{padding:56px 0 20px}
+.hero h1{font-size:42px;line-height:1.1;margin:0 0 14px;letter-spacing:-.5px}
+.hero h1 span{background:linear-gradient(90deg,var(--ac),var(--cy));-webkit-background-clip:text;
+background-clip:text;color:transparent}
 .lead{color:var(--dm);max-width:56ch;margin:0 0 20px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
 .card{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:18px}
-section{padding:34px 0}h2{font-size:24px;margin:0 0 16px}
-code{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--cy);background:rgba(34,211,238,.08);
-padding:1px 5px;border-radius:4px}
+section{padding:34px 0}
+h2{font-size:24px;margin:0 0 16px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--cy);
+background:rgba(34,211,238,.08);padding:1px 5px;border-radius:4px}
 .hint{color:var(--dm);font-size:13px;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.f h3{margin:0 0 6px;font-size:16px}
+.f p{margin:0;color:var(--dm);font-size:14px}
 .f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
 label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--dm)}
-input{background:#0E1016;border:1px solid var(--ln);border-radius:8px;color:var(--tx);padding:10px 12px;font-size:15px;outline:none}
+input{background:#0E1016;border:1px solid var(--ln);border-radius:8px;color:var(--tx);
+padding:10px 12px;font-size:15px;outline:none}
 input:focus{border-color:var(--ac)}
-.kv{display:flex;gap:10px;font-size:14px;margin:6px 0}.kv span{color:var(--dm);min-width:44px}
-.reg{margin-top:14px}.badge{background:rgba(124,92,255,.2);color:var(--ac);border-radius:20px;padding:1px 10px;font-size:13px}
+.kv{display:flex;gap:10px;font-size:14px;margin:6px 0}
+.kv span{color:var(--dm);min-width:44px}
+.reg{margin-top:14px}
+.badge{background:rgba(124,92,255,.2);color:var(--ac);border-radius:20px;padding:1px 10px;font-size:13px}
 ul.pf{list-style:none;margin:10px 0 0;padding:0}
-ul.pf li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--ln);padding:8px 0;font-size:14px}
-ul.pf li:first-child{border-top:0}ul.pf .u{color:var(--dm);font-family:ui-monospace,Consolas,monospace;font-size:12px}
-ol.st{cargin:0;padding-left:20px;color:var(--dm)} ol.st li{margin-bottom:8px} ol.st b{color:var(--tx)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.f h3{margin:0 0 6px;font-size:16px}.f p{margin:0;color:var(--dm);font-size:14px}
-@media(max-width:820px){.f-row{grid-template-columns:1fr}.hero h1{font-size:32px}.nav nav a:not(.btn){display:none}}
+ul.pf li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--ln);
+padding:8px 0;font-size:14px}
+ul.pf li:first-child{border-top:0}
+ul.pf .u{color:var(--dm);font-family:ui-monospace,Consolas,monospace;font-size:12px}
+ol.st{margin:0;padding-left:20px;color:var(--dm)}
+ol.st li{margin-bottom:8px}
+ol.st b{color:var(--tx)}
+@media(max-width:820px){.f-row{grid-template-columns:1fr}.hero h1{font-size:32px}
+.nav nav a:not(.btn){display:none}}
 </style>
 </head>
 <body>
+
 <header class="nav"><div class="w">
-  <a class="logo" href="#">вњ¦ <b>Astra</b> Visuals</a>
+  <a class="logo" href="#">✦ <b>Astra</b> Visuals</a>
   <nav>
-    <a href="#reg">РџСЂРѕС„РёР»СЊ</a><a href="#inst">РЈСЃС‚Р°РЅРѕРІРєР°</a>
-    <a class="btn s" id="repo" href="#" target="_blank" rel="noopener">GitHub</a>
+    <a href="#reg">Профиль</a>
+    <a href="#inst">Установка</a>
+    <a class="btn s" href="https://github.com/finilixiniaIX/astra-visuals" target="_blank" rel="noopener">GitHub</a>
   </nav>
 </div></header>
 
 <main>
 <section class="hero w">
-  <h1>Р’РёР·СѓР°Р»С‹ Рё С‡РёС‚-РјРµРЅСЋ<br><span>РІ РѕРґРЅРѕРј СѓСЃС‚Р°РЅРѕРІС‰РёРєРµ</span></h1>
-  <p class="lead">Minecraft 1.21.4 В· Fabric. XRay, ESP (WH), Tracers, Aim Assist, Bow Aim, Criticals,
-  Auto Gapple, Auto Potion, РѕРїС‚РёРјРёР·Р°С†РёСЏ Рё РґРІР° РѕС‚РґРµР»СЊРЅС‹С… РєРѕРЅС„РёРіР° вЂ” <code>astra-visual</code> Рё <code>astra-cheat</code>.</p>
+  <h1>Визуалы и чит-меню<br><span>в одном установщике</span></h1>
+  <p class="lead">Minecraft 1.21.4 · Fabric · Windows x64. XRay, ESP (WH), Tracers, Aim Assist, Bow Aim,
+  Criticals, Auto Gapple, Auto Potion, оптимизация и два отдельных конфига —
+  <code>astra-visual</code> и <code>astra-cheat</code>.</p>
   <div class="btns">
-    <a class="btn p b" id="dl" href="#">РЎРєР°С‡Р°С‚СЊ astra_setup.exe</a>
-    <a class="btn g b" href="#reg">РЎРѕР·РґР°С‚СЊ РїСЂРѕС„РёР»СЊ</a>
+    <a class="btn p b" id="dl-setup" href="#">Скачать astra_setup.exe</a>
+    <a class="btn g b" id="dl-mod" href="#">Скачать мод (.jar)</a>
+    <a class="btn g b" href="#reg">Создать профиль</a>
   </div>
-  <p class="hint">Windows x64 В· Java 21 В· setup СЃР°Рј СЃРєР°С‡Р°РµС‚ РёРіСЂСѓ, Fabric Рё РјРѕРґС‹, РІС€СЊС‘С‚ РёРєРѕРЅРєСѓ Рё СЃРґРµР»Р°РµС‚ СЏСЂР»С‹Рє</p>
+  <p class="hint" id="dl-note"></p>
 </section>
 
 <section class="w">
   <div class="grid">
-    <div class="card f"><h3>Р’РёР·СѓР°Р»С‹</h3><p>Watermark, FPS, ArrayList, TargetHUD.</p></div>
-    <div class="card f"><h3>Р§РёС‚-РјРµРЅСЋ</h3><p>TAB+RSHIFT РїСЂРё РѕС‚РєСЂС‹С‚РѕРј РІРёР·СѓР°Р»Рµ; ESC Р·Р°РєСЂС‹РІР°РµС‚ РІСЃС‘.</p></div>
-    <div class="card f"><h3>Р’С‹РіСЂСѓР·РєР°</h3><p>EJECT РёР»Рё F10 вЂ” С‡РёС‚ off, С‡РёС‚-РєРѕРЅС„РёРі СѓРґР°Р»С‘РЅ.</p></div>
-    <div class="card f"><h3>РћРїС‚РёРјРёР·Р°С†РёСЏ</h3><p>No Particles, Fast Clouds, No Bob, Fullbright.</p></div>
+    <div class="card f"><h3>Визуалы</h3><p>Watermark, FPS-метр, ArrayList, TargetHUD.</p></div>
+    <div class="card f"><h3>Чит-меню</h3><p>TAB+RSHIFT при открытом визуале, ESC закрывает всё.</p></div>
+    <div class="card f"><h3>Выгрузка</h3><p>EJECT или F10 — чит off, чит-конфиг удалён.</p></div>
+    <div class="card f"><h3>Оптимизация</h3><p>No Particles, Fast Clouds, No Bob, Fullbright.</p></div>
   </div>
 </section>
 
 <section id="reg" class="w">
-  <h2>РџСЂРѕС„РёР»СЊ РёРіСЂРѕРєР°</h2>
-  <p class="lead">РќРёРє в†’ РѕС„С„Р»Р°Р№РЅ UUID (РєР°Рє РІ Minecraft). Р¤Р°Р№Р» <code>astra_profile.json</code> РїРѕР»РѕР¶Рё СЂСЏРґРѕРј СЃ
-  <code>astra_launcher.exe</code> вЂ” Р»Р°СѓРЅС‡РµСЂ РїРѕРґСЃС‚Р°РІРёС‚ РЅРёРє Рё UUID РїСЂРё Р·Р°РїСѓСЃРєРµ.</p>
+  <h2>Профиль игрока</h2>
+  <p class="lead">Ник → оффлайн UUID (как в Minecraft). Получи <code>astra_profile.json</code>
+  и положи рядом с <code>astra_launcher.exe</code> — лаунчер подставит ник при запуске.</p>
 
   <div class="card">
     <div class="f-row">
-      <label>РќРёРє РІ РёРіСЂРµ<input id="nick" maxlength="16" placeholder="Steve" pattern="[A-Za-z0-9_]{3,16}" required></label>
-      <label>Рћ СЃРµР±Рµ (РЅРµРѕР±СЏР·Р°С‚РµР»СЊРЅРѕ)<input id="about" maxlength="80" placeholder="Р»СЋР±Р»СЋ xray"></label>
+      <label>Ник в игре
+        <input id="nick" maxlength="16" placeholder="Steve" autocomplete="off">
+      </label>
+      <label>О себе (необязательно)
+        <input id="about" maxlength="80" placeholder="люблю xray" autocomplete="off">
+      </label>
     </div>
     <div class="btns">
-      <button class="btn p" id="create">РЎРѕР·РґР°С‚СЊ РїСЂРѕС„РёР»СЊ</button>
-      <button class="btn g" id="publish">РћРїСѓР±Р»РёРєРѕРІР°С‚СЊ РІ СЂРµРµСЃС‚СЂРµ</button>
+      <button class="btn p" id="create" type="button">Создать профиль</button>
+      <button class="btn g" id="publish" type="button">Опубликовать в реестре</button>
     </div>
     <p class="hint" id="note"></p>
   </div>
 
   <div class="card hid" id="out" style="margin-top:14px">
-    <div class="kv"><span>РќРёРє</span><b id="pn"></b></div>
+    <div class="kv"><span>Ник</span><b id="pn"></b></div>
     <div class="kv"><span>UUID</span><code id="pu"></code></div>
     <div class="btns" style="margin-top:10px">
-      <a class="btn p" id="pdl" download="astra_profile.json">РЎРєР°С‡Р°С‚СЊ astra_profile.json</a>
-      <button class="btn g" id="pclr">Р—Р°Р±С‹С‚СЊ РїСЂРѕС„РёР»СЊ</button>
+      <a class="btn p" id="pdl" download="astra_profile.json">Скачать astra_profile.json</a>
+      <button class="btn g" id="pclr" type="button">Забыть профиль</button>
     </div>
   </div>
 
   <div class="card reg">
-    <div>Р РµРµСЃС‚СЂ РїСЂРѕС„РёР»РµР№ <span class="badge" id="cnt">0</span></div>
+    <div>Реестр профилей <span class="badge" id="cnt">0</span></div>
     <ul class="pf" id="lst"></ul>
   </div>
 </section>
 
 <section id="inst" class="w">
-  <h2>РЈСЃС‚Р°РЅРѕРІРєР°</h2>
+  <h2>Установка</h2>
   <ol class="st">
-    <li>РЎРєР°С‡Р°Р№ <b>astra_setup.exe</b> (СЂСЏРґРѕРј СЃ РЅРёРј РґРµСЂР¶Рё <code>astra-visuals-1.0.0.jar</code>).</li>
-    <li>Р—Р°РїСѓСЃС‚Рё вЂ” РѕРЅ СЃРєР°С‡Р°РµС‚ MC 1.21.4, Fabric, Fabric API, РІС€СЊС‘С‚ РёРєРѕРЅРєСѓ, СЃРґРµР»Р°РµС‚ СЏСЂР»С‹Рє.</li>
-    <li>РЎРѕР·РґР°Р№ РїСЂРѕС„РёР»СЊ РЅР° СЃР°Р№С‚Рµ Рё РїРѕР»РѕР¶Рё <code>astra_profile.json</code> СЂСЏРґРѕРј СЃ Р»Р°СѓРЅС‡РµСЂРѕРј.</li>
-    <li>Р—Р°РїСѓСЃРєР°Р№ СЃ СЏСЂР»С‹РєР° <b>Astra Visuals</b>. Р’ РёРіСЂРµ <code>RSHIFT</code> вЂ” РіСѓРё РІРёР·СѓР°Р»Р°.</li>
+    <li>Скачай <b>astra_setup.exe</b> и <b>astra-visuals-1.0.0.jar</b>, положи оба файла в одну папку.</li>
+    <li>Запусти setup — он скачает Minecraft 1.21.4, Fabric, Fabric API, вшьёт иконку и сделает ярлык.</li>
+    <li>Создай профиль на сайте и положи <code>astra_profile.json</code> рядом с лаунчером.</li>
+    <li>Запускай с ярлыка <b>Astra Visuals</b>. В игре <code>RSHIFT</code> — гуи визуала.</li>
   </ol>
 </section>
 </main>
 
 <script>
+/* ================== настройки сайта ================== */
 const CFG = {
-  repo: "finilixinialX/astra-visuals",
-  setup: "https://github.com/finilixinialX/astra-visuals/releases/latest/download/astra_setup.exe"
+  repo: "finilixiniaIX/astra-visuals",
+  setup: "https://github.com/finilixiniaIX/astra-visuals/releases/latest/download/astra_setup.exe",
+  mod:   "https://github.com/finilixiniaIX/astra-visuals/releases/latest/download/astra-visuals-1.0.0.jar"
 };
 
+/* ================== MD5 (компактный) ================== */
 function md5(str){
-  const s=[7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,
+  const S=[7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,
            5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,
            4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,
            6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21];
@@ -148,51 +180,72 @@ function md5(str){
       else{F=C^(B|~D);g=(7*i)%16}
       F=(F+A+K[i]+M[g])|0;
       A=D;D=C;C=B;
-      B=(B+((F<<s[i])|(F>>>(32-s[i]))))|0;
+      B=(B+((F<<S[i])|(F>>>(32-S[i]))))|0;
     }
     a0=(a0+A)|0;b0=(b0+B)|0;c0=(c0+C)|0;d0=(d0+D)|0;
   }
-  return [a0,b0,c0,d0].map(v=>{let h='';for(let i=0;i<4;i++)h+=((v>>>(i*8))&255).toString(16).padStart(2,'0');return h}).join('');
+  return [a0,b0,c0,d0].map(v=>{
+    let h='';for(let i=0;i<4;i++)h+=((v>>>(i*8))&255).toString(16).padStart(2,'0');return h;
+  }).join('');
 }
+
+/* ================== UUID как в Minecraft ================== */
 function uuidOffline(nick){
   const h=md5("OfflinePlayer:"+nick).match(/../g).map(x=>parseInt(x,16));
-  h[6]=(h[6]&0x0F)|0x30; h[8]=(h[8]&0x3F)|0x80;
+  h[6]=(h[6]&0x0F)|0x30;
+  h[8]=(h[8]&0x3F)|0x80;
   const x=h.map(v=>v.toString(16).padStart(2,'0')).join('');
   return [x.slice(0,8),x.slice(8,12),x.slice(12,16),x.slice(16,20),x.slice(20)].join('-');
 }
 
-const $=id=>document.getElementById(id), KEY="astra_profile";
+/* ================== UI ================== */
+const $=id=>document.getElementById(id);
+const KEY="astra_profile";
 const cur=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch{return null}};
 
 function show(){
   const p=cur(),o=$("out");
-  if(!p){o.classList.add("hid");return}
+  if(!p){o.classList.add("hid");return;}
   o.classList.remove("hid");
-  $("pn").textContent=p.name; $("pu").textContent=p.uuid;
-  const f={name:p.name,uuid:p.uuid,accessToken:"0",finilixinialXType:"legacy"};
+  $("pn").textContent=p.name;
+  $("pu").textContent=p.uuid;
+  const f={name:p.name,uuid:p.uuid,accessToken:"0",userType:"legacy"};
   $("pdl").href=URL.createObjectURL(new Blob([JSON.stringify(f,null,2)+"\n"],{type:"application/json"}));
 }
+
 $("create").onclick=()=>{
   const n=$("nick").value.trim(), a=$("about").value.trim();
-  if(!/^[A-Za-z0-9_]{3,16}$/.test(n)){$("note").textContent="РќРёРє: 3вЂ“16 СЃРёРјРІРѕР»РѕРІ, A-Z a-z 0-9 _";return}
+  if(!/^[A-Za-z0-9_]{3,16}$/.test(n)){$("note").textContent="Ник: 3–16 символов, A-Z a-z 0-9 _";return;}
   localStorage.setItem(KEY,JSON.stringify({name:n,uuid:uuidOffline(n),about:a}));
-  $("note").textContent="РџСЂРѕС„РёР»СЊ СЃРѕР·РґР°РЅ вЂ” СЃРєР°С‡Р°Р№ С„Р°Р№Р» Рё РїРѕР»РѕР¶Рё СЂСЏРґРѕРј СЃ Р»Р°СѓРЅС‡РµСЂРѕРј.";
+  $("note").textContent="Профиль создан — скачай astra_profile.json и положи рядом с лаунчером.";
   show();
 };
-$("pclr").onclick=()=>{localStorage.removeItem(KEY);$("note").textContent="РџСЂРѕС„РёР»СЊ СѓРґР°Р»С‘РЅ.";show()};
+
+$("pclr").onclick=()=>{
+  localStorage.removeItem(KEY);
+  $("note").textContent="Профиль удалён из браузера.";
+  show();
+};
+
 $("publish").onclick=()=>{
-  const p=cur(); if(!p){$("note").textContent="РЎРЅР°С‡Р°Р»Р° СЃРѕР·РґР°Р№ РїСЂРѕС„РёР»СЊ.";return}
-  const u=`https://github.com/${CFG.repo}/issues/new?`+new URLSearchParams({
-    title:`[profile] ${p.name}`,
-    body:`**nick:** ${p.name}\n**about:** ${p.about||""}`,
+  const p=cur();
+  if(!p){$("note").textContent="Сначала создай профиль.";return;}
+  const u="https://github.com/"+CFG.repo+"/issues/new?"+new URLSearchParams({
+    title:"[profile] "+p.name,
+    body:"**nick:** "+p.name+"\n**about:** "+(p.about||""),
     labels:"profile"
   });
   window.open(u,"_blank","noopener");
 };
-$("dl").href=CFG.setup;
-$("repo").href="https://github.com/"+CFG.repo;
 
-async function reg(){
+$("dl-setup").href=CFG.setup;
+$("dl-mod").href=CFG.mod;
+$("dl-note").textContent="Windows x64 · Java 21 · setup сам скачает игру, Fabric и моды";
+
+/* ================== реестр ================== */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+async function loadReg(){
   try{
     const r=await fetch("profiles.json?t="+Date.now());
     const db=await r.json(), l=db.profiles||[];
@@ -200,14 +253,18 @@ async function reg(){
     const ul=$("lst"); ul.innerHTML="";
     l.slice(0,60).forEach(p=>{
       const li=document.createElement("li");
-      li.innerHTML=`<span><b>${esc(p.name)}</b>${p.about?" вЂ” "+esc(p.about):""}</span><span class="u">${p.uuid}</span>`;
+      li.innerHTML="<span><b>"+esc(p.name)+"</b>"+(p.about?" — "+esc(p.about):"")+
+                   "</span><span class='u'>"+p.uuid+"</span>";
       ul.appendChild(li);
     });
-    if(!l.length) ul.innerHTML=`<li><span>РџРѕРєР° РЅРёРєРѕРіРѕ РЅРµС‚ вЂ” Р±СѓРґСЊ РїРµСЂРІС‹Рј.</span></li>`;
-  }catch(e){ $("lst").innerHTML=`<li><span>Р РµРµСЃС‚СЂ РЅРµРґРѕСЃС‚СѓРїРµРЅ.</span></li>` }
+    if(!l.length) ul.innerHTML="<li><span>Пока никого нет — будь первым.</span></li>";
+  }catch(e){
+    $("lst").innerHTML="<li><span>Реестр недоступен.</span></li>";
+  }
 }
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-show(); reg();
+
+show();
+loadReg();
 </script>
 </body>
 </html>

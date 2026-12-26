@@ -1,0 +1,50 @@
+name: accounts
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  register:
+    if: contains(github.event.issue.labels.*.name, 'account')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - id: r
+        env:
+          TITLE: ${{ github.event.issue.title }}
+          BODY: ${{ github.event.issue.body }}
+        run: echo "res=$(node scripts/register.mjs)" >> $GITHUB_OUTPUT
+
+      - name: Commit
+        if: steps.r.outputs.res == 'added'
+        run: |
+          git config user.name  "astra-bot"
+          git config user.email "astra-bot@users.noreply.github.com"
+          git add docs/accounts.json
+          git commit -m "account: ${{ github.event.issue.title }}"
+          git push
+
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const n = context.issue.number;
+            const res = '${{ steps.r.outputs.res }}';
+            const text = res === 'added'
+              ? "Аккаунт создан. Ник и пароль — для входа в лаунчере."
+              : (res === 'taken' ? "Этот ник уже занят, попробуй другой." : "Неверные данные в issue.");
+            await github.rest.issues.createComment({
+              owner: context.repo.owner, repo: context.repo.repo, issue_number: n, body: text
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner, repo: context.repo.repo, issue_number: n, state: "closed"
+            });
